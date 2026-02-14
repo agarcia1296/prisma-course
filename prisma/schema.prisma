@@ -13,10 +13,60 @@ datasource db {
   provider = "postgresql"
 }
 
+/**
+ * =======================
+ * ENUMS
+ * =======================
+ */
+
+enum ProductFormat {
+  CD
+  VINYL
+  CASSETTE
+}
+
+enum ListingCondition {
+  UNOPENED
+  NM
+  VG_PLUS
+  VG
+  GOOD
+  POOR
+}
+
+enum ListingStatus {
+  active
+  sold_out
+  paused
+}
+
+/**
+ * =======================
+ * MODELS
+ * =======================
+ */
+
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  username  String   @unique
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Seller {
+  id        String   @id @default(uuid())
+  userId    Int      @unique
+  storeName String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id        String        @id @default(uuid())
+  name      String
+  artist    String
+  format    ProductFormat
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 }
